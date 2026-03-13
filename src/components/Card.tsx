@@ -22,9 +22,9 @@ export default function Card({ venueName, imgSrc, setRating }: { venueName: stri
                 onClick={(e) => e.stopPropagation()}
             >
                 <Rating
-                    id={venueName}
-                    name={venueName}
-                    data-testid={venueName}
+                    id={venueName + " Rating"}
+                    name={venueName + " Rating"}
+                    data-testid={venueName + " Rating"}
                     onChange={(event, newValue) => {
                         setRating(venueName, newValue);
                     }}
