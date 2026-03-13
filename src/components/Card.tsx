@@ -18,18 +18,15 @@ export default function Card({ venueName, imgSrc, setRating }: { venueName: stri
                 <h3 className="font-[Verdana] text-[14pt] font-bold">{venueName}</h3>
                 <p className="font-[Verdana] text-[10pt]">description</p>
             </div>
-            <div
+            <Rating
+                id={venueName + " Rating"}
+                name={venueName + " Rating"}
+                data-testid={venueName + " Rating"}
                 onClick={(e) => e.stopPropagation()}
-            >
-                <Rating
-                    id={venueName + " Rating"}
-                    name={venueName + " Rating"}
-                    data-testid={venueName + " Rating"}
-                    onChange={(event, newValue) => {
-                        setRating(venueName, newValue);
-                    }}
-                />
-            </div>
+                onChange={(event, newValue) => {
+                    setRating(venueName, newValue);
+                }}
+            />
         </InteractiveCard>
     );
 }

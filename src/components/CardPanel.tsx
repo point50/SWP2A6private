@@ -5,7 +5,7 @@ import Card from "./Card";
 const rating = new Map<string, number>();
 
 // Add entries
-rating.set("The Blloom Pavilion", 0);
+rating.set("The Bloom Pavilion", 0);
 rating.set("Spark Space", 0);
 rating.set("The Grand Table", 0);
 
@@ -35,7 +35,7 @@ export default function CardPanel() {
             className="p-5 bg-gray-300 ">
             <div
                 className="flex justify-between rounded-[10px] m-[10px]">
-                <Card venueName="The Blloom Pavilion" imgSrc="/img/bloom.jpg" setRating={(place: string, rate: number) => dispatchRating({ type: "rate", rate: rate, placeName: place })} />
+                <Card venueName="The Bloom Pavilion" imgSrc="/img/bloom.jpg" setRating={(place: string, rate: number) => dispatchRating({ type: "rate", rate: rate, placeName: place })} />
                 <Card venueName="Spark Space" imgSrc="/img/sparkspace.jpg" setRating={(place: string, rate: number) => dispatchRating({ type: "rate", rate: rate, placeName: place })} />
                 <Card venueName="The Grand Table" imgSrc="/img/grandtable.jpg" setRating={(place: string, rate: number) => dispatchRating({ type: "rate", rate: rate, placeName: place })} />
             </div>
@@ -44,6 +44,7 @@ export default function CardPanel() {
                 <div key={key}
                     onClick={() => dispatchRating({ type: "remove", placeName: key })}
                     className="cursor-pointer hover:text-red-500"
+                    data-testid={key}
                 >
                     {key} : {value}
                 </div>
